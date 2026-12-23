@@ -129,9 +129,9 @@ function draw(m){
   const now=A.filter(a=>a.plan[m]>0&&(m===0||a.plan[m-1]<100)).sort((x,y)=>y.plan[m]-x.plan[m]);
   const soon=A.filter(a=>first(a)>m&&first(a)<=m+3).sort((x,y)=>first(x)-first(y));
   const dues=A.filter(a=>due(a)>=m).sort((x,y)=>due(x)-due(y)).slice(0,6);
-  $('act').innerHTML=head(`ต้องดำเนินการเดือน ${M[m]}`,now.length,C('w'))+(now.map(a=>row(a,r(a.plan[m])+'%',[due(a)>=0?'ครบกำหนด '+M[due(a)]:'',a.budget?'งบ '+a.budget+' ลบ.':''].filter(Boolean).join(' · '))).join('')||none);
-  $('watch').innerHTML=head('จะเริ่มใน 3 เดือน',soon.length,'var(--org)')+(soon.map(a=>row(a,M[first(a)],a.budget?'งบ '+a.budget+' ลบ.':'')).join('')||none);
-  $('next').innerHTML=head('ครบกำหนดลำดับถัดไป',dues.length,'var(--mu)')+(dues.map(a=>row(a,M[due(a)],'')).join('')||none);
+  $('act').innerHTML=head(`ดำเนินการรายงานภายใน เดือน ${M[m]}`,now.length,C('w'))+(now.map(a=>row(a,r(a.plan[m])+'%',[due(a)>=0?'ครบกำหนด '+M[due(a)]:'',a.budget?'งบ '+a.budget+' ลบ.':''].filter(Boolean).join(' · '))).join('')||none);
+  $('watch').innerHTML=head('เริ่มดำเนินการภายใน 3 เดือน',soon.length,'var(--org)')+(soon.map(a=>row(a,M[first(a)],a.budget?'งบ '+a.budget+' ลบ.':'')).join('')||none);
+  $('next').innerHTML=head('ครบกำหนดดำเนินการเสร็จสิ้น',dues.length,'var(--mu)')+(dues.map(a=>row(a,M[due(a)],'')).join('')||none);
  }
 }
 let flt='all';const open=new Set();
